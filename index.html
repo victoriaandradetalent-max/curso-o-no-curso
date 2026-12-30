@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Curso o no curso? · Un juego de Victoria Andrade</title>
+<meta name="description" content="Llegan 8 casos de oficina a tu consultorio. Pregunta, diagnostica y receta: ¿de verdad necesitan un curso?">
+<meta property="og:title" content="¿Curso o no curso?">
+<meta property="og:description" content="8 casos de oficina. Pregunta antes de recetar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@800;900&display=swap">
+<style>
+:root{--d:#2A1458;--p:#6B2FD9;--l:#EFE7FF;--l2:#E3D6FF;--m:#7CF0C8;--y:#FFD84D}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--l);color:var(--d);font:500 17px/1.45 Inter,"Segoe UI",system-ui,Arial,sans-serif;display:flex;flex-direction:column}
+h1,h2,h3,.btn,.rx b,.bar b{font-family:Montserrat,"Segoe UI",Arial,sans-serif}
+main{width:100%;max-width:620px;margin:0 auto;padding:18px 16px 28px;flex:1}
+h1{font-weight:900;font-size:clamp(40px,11.5vw,66px);line-height:.98;letter-spacing:-.035em;margin:10px 0 12px}
+h1 span{color:var(--p)}
+h2{font-weight:900;font-size:27px;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}
+h3{font-weight:800;font-size:18px;margin:20px 0 10px}
+h1:focus,h2:focus{outline:none}
+p{margin:8px 0}
+.lead{font-size:20px;font-weight:600;line-height:1.35}
+.scene{display:block;width:100%;height:auto;margin:6px 0 2px}
+.steps{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+.steps li{background:#fff;border-radius:18px;padding:13px 16px;display:flex;gap:12px;align-items:center}
+.steps b{flex:none;width:34px;height:34px;border-radius:11px;background:var(--p);color:#fff;display:grid;place-items:center;font-family:Montserrat,Arial,sans-serif}
+.btn{display:block;width:100%;min-height:58px;border:0;border-radius:18px;background:var(--p);color:#fff;font-weight:800;font-size:19px;padding:12px 18px;cursor:pointer;text-align:center;text-decoration:none;margin-top:12px}
+.btn:hover{background:#5A22C0}
+.btn.sec{background:#fff;color:var(--d)}.btn.sec:hover{background:var(--l2)}
+:focus-visible{outline:3px solid var(--p);outline-offset:3px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:14px;font-size:16px}
+.dots{display:flex;gap:6px}
+.dots i{width:18px;height:10px;border-radius:5px;background:#CDB8F5}
+.dots .ok{background:#1E9E74}.dots .no{background:#E0517A;height:4px;align-self:center}.dots .now{background:var(--d);width:26px}
+.boss{display:flex;gap:12px;align-items:flex-end}
+.boss svg{flex:none;width:92px;height:92px}
+.say{background:#fff;border-radius:24px 24px 24px 6px;padding:14px 18px;flex:1;font-size:19px;font-weight:600;line-height:1.35}
+.say small{display:block;font-size:14px;font-weight:700;color:#5B21C7;margin-bottom:4px}
+.q{display:grid;gap:9px}
+.q button{width:100%;min-height:50px;text-align:left;border:2px solid #BFA4F2;background:transparent;color:var(--d);border-radius:16px;padding:10px 16px;font:600 17px/1.3 Inter,"Segoe UI",Arial,sans-serif;cursor:pointer}
+.q button:hover:not(:disabled){background:#fff}
+.q button:disabled{opacity:.5;cursor:default;border-style:dashed}
+.clue{background:var(--l2);border-radius:16px;padding:11px 16px}
+.clue b{display:block;font-size:14px;color:#5B21C7}
+.rx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.rx button{border:0;border-radius:20px;padding:14px 6px;min-height:104px;cursor:pointer;color:var(--d);font:600 14px/1.25 Inter,"Segoe UI",Arial,sans-serif}
+.rx b{display:block;font-weight:900;font-size:17px;margin-bottom:6px}
+.rx .sabe{background:var(--m)}.rx .puede{background:#BFA4F2}.rx .quiere{background:var(--y)}
+.rx button:hover{filter:brightness(1.05)}
+.fb{background:#fff;border-radius:26px;padding:22px 20px}
+.tag{display:inline-block;border-radius:12px;padding:5px 14px;font-weight:700;font-size:16px;margin-bottom:10px;background:#FFDDE7}
+.tag.ok{background:var(--m)}
+.oops{font-size:19px;font-weight:600}
+.big{font:900 76px/1 Montserrat,Arial,sans-serif;letter-spacing:-.04em;color:var(--p);margin:4px 0}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.stat div{background:#fff;border-radius:18px;padding:14px;font-size:15px}
+.stat b{display:block;font:900 30px/1.1 Montserrat,Arial,sans-serif}
+.pr{background:var(--d);color:#fff;border-radius:22px;padding:18px 20px;margin:16px 0}
+.pr h3{margin:0 0 8px;color:var(--m)}
+.pr .btn{background:var(--m);color:var(--d)}
+footer{text-align:center;padding:8px 16px 26px;font-size:15px;color:#4B3A73}
+a{color:#5B21C7}
+@media(max-width:360px){.boss svg{width:70px;height:70px}.rx b{font-size:15px}.rx button{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.fb,.clue{animation:in .22s ease-out}@keyframes in{from{transform:translateY(8px);opacity:.3}}}
+</style>
+</head>
+<body>
+<main id="app"><noscript>Este juego necesita JavaScript.</noscript></main>
+<footer>Casos inventados. Hecho por Victoria Andrade · <a href="https://www.linkedin.com/in/victoria-andrade-606112136">LinkedIn</a> · <a href="https://github.com/victoriaandradetalent-max">GitHub</a></footer>
+<script>
+(function(){
+var RX={sabe:['No sabe','Un curso ayuda'],puede:['No puede','Tiempo o herramientas'],quiere:['No quiere','Toca platicar']};
+var CASOS=[
+{r:'Encargada de una panadería',d:'Los pedidos en línea salen mal. ¡Urge un curso de atención a clientes!',a:'sabe',
+ q:[['¿Desde cuándo pasa?','Desde que cambiamos el sistema, hace dos semanas.'],['¿Alguien lo hace bien?','Sí, una persona. A ella sí le explicaron el sistema nuevo.'],['¿Qué dice el equipo?','“Nadie nos enseñó a usar las pantallas nuevas”.']],
+ f:'Sí hace falta aprender algo, pero no lo que pidieron. El curso correcto es el del sistema nuevo, no el de atención a clientes.'},
+{r:'Jefe de una tienda en línea',d:'Tardan mucho en contestar llamadas. Quiero un curso de manejo del tiempo.',a:'puede',
+ q:[['¿Cuántas llamadas atienden?','El doble que el año pasado, con las mismas personas.'],['¿Saben cómo atenderlas?','Sí. Los clientes les ponen muy buena calificación.'],['¿Qué los detiene?','El sistema se congela varias veces al día.']],
+ f:'Saben hacerlo y lo hacen bien. Lo que falta son manos y un sistema que funcione.',c:'Todos recibieron su diploma. El sistema se sigue congelando.'},
+{r:'Gerente de un gimnasio',d:'Nadie llena la bitácora de limpieza. Denles un curso de limpieza.',a:'quiere',
+ q:[['¿Saben llenarla?','Sí, es una hoja con 5 casillas.'],['¿Tienen tiempo y la hoja a la mano?','Sí. Está en la puerta y toma un minuto.'],['¿Qué pasa si no la llenan?','Nada. Nadie la revisa.']],
+ f:'Saben y pueden, pero no le ven sentido. Toca platicar para qué sirve, revisarla y reconocer a quien la llena.',c:'Ahora limpian precioso. La bitácora sigue en blanco.'},
+{r:'Directora de una escuela',d:'Los reportes llegan con errores. Necesitan un curso de ortografía.',a:'sabe',
+ q:[['¿Qué tipo de errores?','Las sumas de Excel. Los totales no cuadran.'],['¿Antes salían bien?','Sí, pero los hacía otra persona. El equipo empezó este mes.'],['¿Tienen tiempo para hacerlos?','Sí, una semana completa.']],
+ f:'Un curso ayuda, pero de Excel. Si no preguntas, terminas dando ortografía para arreglar sumas.'},
+{r:'Dueño de un restaurante',d:'Los meseros no ofrecen el postre. ¡Un curso de ventas!',a:'puede',
+ q:[['¿Saben ofrecerlo?','Sí, hasta lo practicamos juntos.'],['¿Qué pasa cuando lo ofrecen?','Casi siempre ya se acabó.'],['¿Qué dice el equipo?','“Nos da pena ofrecer algo que no hay”.']],
+ f:'No falta técnica de ventas. Falta postre. Hay que arreglar la cocina o las compras.',c:'Ya venden como expertos… un postre que no existe.'},
+{r:'Socia de un despacho contable',d:'El equipo no usa la herramienta de IA. Otro curso de IA, por favor.',a:'quiere',
+ q:[['¿Ya tomaron algún curso?','Dos. Y les fue bien en la práctica.'],['¿Tienen acceso?','Sí, todos, desde el primer día.'],['¿Qué dice el equipo?','“¿Y si la uso y luego ya no me necesitan?”.']],
+ f:'Saben usarla y la tienen. Lo que hay es miedo, y el miedo no se quita con otro curso. Toca platicar qué cambia y qué no.',c:'Van tres cursos. Siguen sin usarla.'},
+{r:'Supervisor de un almacén',d:'Hay muchos golpes con el patín de carga. Un curso de trabajo en equipo.',a:'sabe',
+ q:[['¿A quiénes les pasa?','A las tres personas que entraron este mes.'],['¿El patín funciona bien?','Sí, le dieron mantenimiento la semana pasada.'],['¿Cómo aprendieron a usarlo?','Viendo a los demás.']],
+ f:'Nadie les enseñó a usarlo. Necesitan práctica con el patín de carga, no trabajo en equipo.'},
+{r:'Ama de llaves de un hotel',d:'Las habitaciones tardan en quedar listas. Quiero un curso de productividad.',a:'puede',
+ q:[['¿Conocen el proceso?','Sí, casi todos llevan años aquí.'],['¿Les importa terminar a tiempo?','Mucho. Hasta se quedan tarde.'],['¿Tienen lo necesario?','Hay un solo carrito de limpieza para dos pisos.']],
+ f:'Saben y quieren. Con otro carrito se arregla más que con cualquier curso.',c:'Son muy productivos… haciendo fila para usar el carrito.'}
+];
+var CARAS=[['#E8B48C','#2A1458',1],['#C98F66','#3B1D2E',0],['#A86E4B','#1F1430',0],['#F0C5A3','#7A3E1D',1],['#D99F74','#4A2A8C',0],['#8F5A3C','#22122E',1],['#E8B48C','#5C3A21',0],['#B97B55','#2A1458',1]];
+var PROMPT='El problema es [qué pasa] y debería pasar [qué esperas]. Antes de proponer un curso, hazme 5 preguntas, una por una, para saber si la gente no sabe, no puede o no quiere. Al final dime si un curso ayuda o qué haría falta.';
+var app=document.getElementById('app'),orden,n,res,hechas;
+function el(h){app.innerHTML=h;window.scrollTo(0,0);var t=app.querySelector('[tabindex="-1"]');if(t)t.focus({preventScroll:true})}
+function cara(i){var c=CARAS[i];return '<svg viewBox="0 0 92 92" aria-hidden="true"><rect width="92" height="92" rx="28" fill="#CDB8F5"/>'+(c[2]?'<path d="M18 50C14 14 78 14 74 50V74H18Z" fill="'+c[1]+'"/>':'')+'<path d="M16 92C16 74 30 70 46 70S76 74 76 92Z" fill="#6B2FD9"/><circle cx="46" cy="46" r="23" fill="'+c[0]+'"/><path d="M23 44C20 18 72 18 69 44C60 38 54 34 51 29C44 36 32 39 23 44Z" fill="'+c[1]+'"/><circle cx="38" cy="48" r="3.4" fill="#2A1458"/><circle cx="54" cy="48" r="3.4" fill="#2A1458"/><path d="M39 60Q46 54 53 60" fill="none" stroke="#2A1458" stroke-width="3" stroke-linecap="round"/></svg>'}
+var DOC='<svg class="scene" viewBox="0 90 600 190" aria-hidden="true"><rect y="268" width="600" height="10" rx="5" fill="#CDB8F5"/><path d="M90 268V230C90 196 116 182 150 182S210 196 210 230V268Z" fill="#6B2FD9"/><circle cx="150" cy="142" r="40" fill="#E8B48C"/><path d="M110 138C106 96 194 96 190 138C176 130 170 122 167 116C150 126 126 122 119 120C116 126 113 132 110 138Z" fill="#2A1458"/><g fill="#fff" stroke="#2A1458" stroke-width="7"><circle cx="126" cy="144" r="24"/><circle cx="178" cy="144" r="24"/></g><circle cx="132" cy="146" r="5.5" fill="#2A1458"/><circle cx="184" cy="146" r="5.5" fill="#2A1458"/><path d="M141 175Q147 170 152 174T163 173" fill="none" stroke="#2A1458" stroke-width="4" stroke-linecap="round"/><rect x="244" y="126" width="118" height="50" rx="17" fill="#7CF0C8"/><path d="M358 142L380 151L358 160Z" fill="#7CF0C8"/><text x="303" y="160" text-anchor="middle" font-family="Montserrat,Arial" font-weight="900" font-size="25" fill="#2A1458">¿Curso?</text><path d="M390 268V230C390 196 416 182 450 182S510 196 510 230V268Z" fill="#fff"/><path d="M432 183L450 212L468 183Z" fill="#7CF0C8"/><circle cx="450" cy="102" r="14" fill="#3B1D2E"/><circle cx="450" cy="142" r="43" fill="#3B1D2E"/><circle cx="450" cy="149" r="36" fill="#A86E4B"/><path d="M414 146C416 116 432 108 450 108S484 118 486 146C474 136 462 130 456 122C444 132 426 138 414 146Z" fill="#3B1D2E"/><circle cx="437" cy="150" r="4.5" fill="#2A1458"/><circle cx="463" cy="150" r="4.5" fill="#2A1458"/><path d="M439 163Q450 174 461 163" fill="none" stroke="#2A1458" stroke-width="4" stroke-linecap="round"/></svg>';
+function on(s,f){app.querySelectorAll(s).forEach(function(b){b.addEventListener('click',function(){f(b)})})}
+function barra(){var d='';for(var i=0;i<8;i++)d+='<i class="'+(i<res.length?(res[i].ok?'ok':'no'):i===n?'now':'')+'"></i>';return '<div class="bar"><b>Caso '+(n+1)+' de 8</b><span class="dots" aria-hidden="true">'+d+'</span></div>'}
+function inicio(){
+  el('<h1 tabindex="-1">¿Curso o <span>no curso?</span></h1><p class="lead">Hoy eres quien receta. Llegan 8 casos de oficina y todos piden un curso. ¿De verdad lo necesitan?</p>'+DOC+
+  '<ol class="steps"><li><b>1</b><span>Lee lo que te piden.</span></li><li><b>2</b><span>Haz hasta 2 preguntas. Elige bien.</span></li><li><b>3</b><span>Receta: ¿la gente no sabe, no puede o no quiere?</span></li></ol><button class="btn" id="go">Abrir el consultorio</button>');
+  on('#go',function(){orden=CASOS.map(function(_,i){return i});for(var i=7;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=orden[i];orden[i]=orden[j];orden[j]=t}n=0;res=[];caso()});
+}
+function caso(){
+  hechas=0;var k=orden[n],c=CASOS[k];
+  el(barra()+'<div class="boss">'+cara(k)+'<div class="say" tabindex="-1"><small>'+c.r+'</small>'+c.d+'</div></div><h3 id="qt">Te quedan 2 preguntas</h3><div class="q" aria-live="polite">'+
+   c.q.map(function(q,i){return '<div><button type="button" data-i="'+i+'">'+q[0]+'</button></div>'}).join('')+'</div><h3>Tu receta: la gente…</h3><div class="rx">'+
+   ['sabe','puede','quiere'].map(function(r){return '<button type="button" class="'+r+'" data-r="'+r+'"><b>'+RX[r][0]+'</b>'+RX[r][1]+'</button>'}).join('')+'</div>');
+  on('.q button',function(b){
+    if(hechas>=2)return;hechas++;var q=c.q[+b.dataset.i];
+    b.parentNode.innerHTML='<div class="clue"><b>'+q[0]+'</b>'+q[1]+'</div>';
+    document.getElementById('qt').textContent=hechas===1?'Te queda 1 pregunta':'Ya no te quedan preguntas';
+    if(hechas===2)app.querySelectorAll('.q button').forEach(function(x){x.disabled=true});
+  });
+  on('.rx button',function(b){receta(b.dataset.r)});
+}
+function receta(r){
+  var c=CASOS[orden[n]],ok=r===c.a,ciego=hechas===0,b=barra();res.push({k:orden[n],r:r,ok:ok,ciego:ciego});
+  var t=ok?(ciego?'Acertaste, pero sin preguntar':'¡Buen diagnóstico!'):'Le recetaste lentes 👓',m='';
+  if(!ok)m='<p class="oops">'+(r==='sabe'?c.c:r==='puede'?'Les diste más tiempo y herramientas. El problema sigue igual.':'Tuvieron una plática muy bonita. El problema sigue igual.')+'</p>';
+  el(b+'<div class="fb"><span class="tag'+(ok?' ok':'')+'">'+(ok?'Correcto':'No era eso')+'</span><h2 tabindex="-1">'+t+'</h2>'+m+
+   '<p><strong>'+RX[c.a][0]+'.</strong> '+c.f+'</p>'+(ok&&ciego?'<p>Esta vez tuviste suerte. En la vida real, una pregunta sale más barata que un curso.</p>':'')+
+   '</div><button class="btn" id="nx">'+(n<7?'Siguiente caso':'Ver mi resultado')+'</button>');
+  on('#nx',function(){n++;n<8?caso():fin()});
+}
+function fin(){
+  var ok=res.filter(function(x){return x.ok}).length,ev=res.filter(function(x){return CASOS[x.k].a!=='sabe'&&x.r!=='sabe'}).length,pr=res.filter(function(x){return !x.ciego}).length;
+  var t=ok===8?'Diagnóstico perfecto':ok>=6?'Tienes buen ojo clínico':ok>=4?'Vas bien, pregunta un poco más':'Hoy recetaste muchos lentes';
+  el('<h2 tabindex="-1">'+t+'</h2><p class="big">'+ok+' de 8</p><div class="stat"><div><b>'+ev+' de 5</b>cursos innecesarios que evitaste</div><div><b>'+pr+' de 8</b>casos en los que preguntaste antes</div></div>'+
+   '<p class="lead">Los 8 pidieron un curso. Solo 3 lo necesitaban, y ninguno el que pidió.</p>'+
+   '<div class="pr"><h3>Pruébalo con un caso tuyo</h3><p>Pega esto en la IA que uses:</p><p id="pt">'+PROMPT+'</p><button class="btn" id="cp">Copiar</button></div>'+
+   '<button class="btn" id="re">Jugar otra vez</button><button class="btn sec" id="sh">Copiar mi resultado</button><a class="btn sec" href="https://victoriaandradetalent-max.github.io/roi-capacitacion-calculadora/">¿Ya diste el curso? Calcula su ROI</a>');
+  on('#cp',function(b){copiar(PROMPT,b,'Copiar')});on('#re',function(){inicio()});
+  on('#sh',function(b){copiar('Diagnostiqué bien '+ok+' de 8 casos en “¿Curso o no curso?” y evité '+ev+' cursos innecesarios. ¿Y tú? https://victoriaandradetalent-max.github.io/curso-o-no-curso/',b,'Copiar mi resultado')});
+}
+function copiar(t,b,o){
+  function si(){b.textContent='¡Copiado!';setTimeout(function(){b.textContent=o},1800)}
+  function no(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var y=false;try{y=document.execCommand('copy')}catch(e){}a.remove();y?si():b.textContent='No se pudo copiar'}
+  navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(si,no):no();
+}
+inicio();
+})();
+</script>
+</body>
+</html>
